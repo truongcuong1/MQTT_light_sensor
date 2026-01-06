@@ -1,0 +1,738 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe c:\Espressif\frameworks\esp-idf-v5.5.1\v5.5.1\esp-idf\tools/idf_monitor.py -p COM6 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\DELL\MQTT_Project_light_sensor\firmware\build\light_wifi_sensor.elf C:\Users\DELL\MQTT_Project_light_sensor\firmware\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'c:\Espressif\frameworks\esp-idf-v5.5.1\v5.5.1\esp-idf\tools\idf.py' '-p' 'COM6'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Dec 30 2025 18:32:34[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=21c34h (138292) map[0m
+[0;32mI (135) esp_image: segment 1: paddr=00031c5c vaddr=3ffb0000 size=03f4ch ( 16204) load[0m
+[0;32mI (141) esp_image: segment 2: paddr=00035bb0 vaddr=40080000 size=0a468h ( 42088) load[0m
+[0;32mI (158) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=a83dch (689116) map[0m
+[0;32mI (394) esp_image: segment 4: paddr=000e8404 vaddr=4008a468 size=0eff4h ( 61428) load[0m
+[0;32mI (418) esp_image: segment 5: paddr=000f7400 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (430) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (431) boot: Disabling RNG early entropy source...[0m
+[0;32mI (441) cpu_start: Multicore app[0m
+[0;32mI (449) cpu_start: Pro cpu start user code[0m
+[0;32mI (449) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (450) app_init: Application information:[0m
+[0;32mI (450) app_init: Project name:     light_wifi_sensor[0m
+[0;32mI (454) app_init: App version:      1[0m
+[0;32mI (458) app_init: Compile time:     Dec 30 2025 18:32:08[0m
+[0;32mI (463) app_init: ELF file SHA256:  c3ffb0453...[0m
+[0;32mI (467) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (471) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (475) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (479) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (483) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (489) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (494) heap_init: At 3FFB8620 len 000279E0 (158 KiB): DRAM[0m
+[0;32mI (499) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (505) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (510) heap_init: At 4009945C len 00006BA4 (26 KiB): IRAM[0m
+[0;33mW (517) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (528) spi_flash: detected chip: generic[0m
+[0;32mI (532) spi_flash: flash io: dio[0m
+[0;33mW (535) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (547) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (558) main_task: Started on CPU0[0m
+[0;32mI (568) main_task: Calling app_main()[0m
+[0;32mI (608) WIFI_PROV: Tim thay cau hinh WiFi: B13 112. Dang ket noi...[0m
+[0;32mI (618) wifi:wifi driver task: 3ffc0f7c, prio:23, stack:6656, core=0[0m
+[0;32mI (628) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (628) wifi:wifi certification version: v7.0[0m
+[0;32mI (638) wifi:config NVS flash: enabled[0m
+[0;32mI (638) wifi:config nano formatting: disabled[0m
+[0;32mI (638) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (638) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (648) wifi:Init management short buffer num: 32[0m
+[0;32mI (648) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (658) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (658) wifi:Init static rx buffer num: 10[0m
+[0;32mI (658) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (668) wifi_init: rx ba win: 6[0m
+[0;32mI (668) wifi_init: accept mbox: 6[0m
+[0;32mI (668) wifi_init: tcpip mbox: 32[0m
+[0;32mI (678) wifi_init: udp mbox: 6[0m
+[0;32mI (678) wifi_init: tcp mbox: 6[0m
+[0;32mI (678) wifi_init: tcp tx win: 5760[0m
+[0;32mI (688) wifi_init: tcp rx win: 5760[0m
+[0;32mI (688) wifi_init: tcp mss: 1440[0m
+[0;32mI (688) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (698) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (698) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (708) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (788) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (828) wifi:mode : sta (5c:01:3b:9c:ce:d8)[0m
+[0;32mI (828) wifi:enable tsf[0m
+[0;32mI (828) MAIN_APP: ✅ Đã tải cấu hình WiFi. Đang kết nối...[0m
+[0;32mI (828) MAIN_APP: 🔗 Kết nối tới: mqtt://192.168.1.20:1883[0m
+[1;31mE (838) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[1;31mE (838) transport_base: Failed to open a new connection: 32772[0m
+[1;31mE (838) mqtt_client: Error transport connect[0m
+[1;31mE (848) MQTT: ❌ Lỗi MQTT: 1[0m
+[0;32mI (848) wifi:W (848) MQTT: ⚠️ Mất kết nối Broker![0m
+new:<11,2>, old:<1,0>, ap:<255,255>, sta:<11,2>, prof:1, snd_ch_cfg:0x0E (848) BH1750: Power ON failed
+
+[0;32mI (868) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (848) main_task: Returned from app_main()[0m
+[0;32mI (978) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (1028) wifi:state: assoc -> run (0x10)[0m
+[1;31mE (1068) BH1750: Read failed[0m
+[0;32mI (1178) wifi:connected with B13 112, aid = 7, channel 11, 40D, bssid = 10:39:4e:e7:86:c8[0m
+[0;32mI (1188) wifi:security: WPA2-PSK, phy: bgn, rssi: -59[0m
+[0;32mI (1188) wifi:pm start, type: 1[0m
+
+[0;32mI (1188) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (1248) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (2468) esp_netif_handlers: sta ip: 192.168.1.29, mask: 255.255.255.0, gw: 192.168.1.1[0m
+[0;32mI (2468) WIFI_PROV: >>> DA CO INTERNET! IP: 192.168.1.29[0m
+[1;31mE (6268) BH1750: Read failed[0m
+[0;32mI (11088) wifi:<ba-add>idx:0 (ifx:0, 10:39:4e:e7:86:c8), tid:0, ssn:4, winSize:64[0m
+[0;32mI (11128) MQTT: ✅ KẾT NỐI BROKER THÀNH CÔNG![0m
+[1;31mE (11468) BH1750: Read failed[0m
+[0;32mI (16468) MAIN_APP: Lux: 0.00[0m
+[1;31mE (21718) BH1750: Read failed[0m
+[1;31mE (26918) BH1750: Read failed[0m
+[1;31mE (32118) BH1750: Read failed[0m
+[1;31mE (37318) BH1750: Read failed[0m
+[1;31mE (42518) BH1750: Read failed[0m
+[1;31mE (47718) BH1750: Read failed[0m
+[1;31mE (52918) BH1750: Read failed[0m
+[1;31mE (58118) BH1750: Read failed[0m
+[0;32mI (63118) MAIN_APP: Lux: 0.00[0m
+[0;32mI (68168) MAIN_APP: Lux: 0.00[0m
+[1;31mE (73418) BH1750: Read failed[0m
+[0;32mI (78418) MAIN_APP: Lux: 0.00[0m
+[0;32mI (83468) MAIN_APP: Lux: 0.00[0m
+[0;32mI (88518) MAIN_APP: Lux: 0.00[0m
+[0;32mI (93568) MAIN_APP: Lux: 0.00[0m
+[0;32mI (98618) MAIN_APP: Lux: 0.00[0m
+[0;32mI (103668) MAIN_APP: Lux: 0.00[0m
+[1;31mE (108918) BH1750: Read failed[0m
+[1;31mE (114118) BH1750: Read failed[0m
+[1;31mE (119318) BH1750: Read failed[0m
+[1;31mE (124518) BH1750: Read failed[0m
+[1;31mE (129718) BH1750: Read failed[0m
+[1;31mE (134918) BH1750: Read failed[0m
+[1;31mE (140118) BH1750: Read failed[0m
+[1;31mE (145318) BH1750: Read failed[0m
+[1;31mE (150518) BH1750: Read failed[0m
+[1;31mE (155718) BH1750: Read failed[0m
+[1;31mE (160918) BH1750: Read failed[0m
+[1;31mE (166118) BH1750: Read failed[0m
+[1;31mE (171318) BH1750: Read failed[0m
+[1;31mE (176518) BH1750: Read failed[0m
+[1;31mE (181718) BH1750: Read failed[0m
+[1;31mE (186918) BH1750: Read failed[0m
+[1;31mE (192118) BH1750: Read failed[0m
+[1;31mE (197318) BH1750: Read failed[0m
+[1;31mE (202518) BH1750: Read failed[0m
+[1;31mE (207718) BH1750: Read failed[0m
+[1;31mE (212918) BH1750: Read failed[0m
+[1;31mE (218118) BH1750: Read failed[0m
+[1;31mE (223318) BH1750: Read failed[0m
+[1;31mE (228518) BH1750: Read failed[0m
+[1;31mE (233718) BH1750: Read failed[0m
+[1;31mE (238918) BH1750: Read failed[0m
+[1;31mE (244118) BH1750: Read failed[0m
+[1;31mE (249318) BH1750: Read failed[0m
+[1;31mE (254518) BH1750: Read failed[0m
+[1;31mE (259718) BH1750: Read failed[0m
+[1;31mE (264918) BH1750: Read failed[0m
+[1;31mE (270118) BH1750: Read failed[0m
+[0;32mI (275118) MAIN_APP: Lux: 0.00[0m
+[0;32mI (280168) MAIN_APP: Lux: 0.00[0m
+[0;32mI (285218) MAIN_APP: Lux: 0.00[0m
+[1;31mE (290468) BH1750: Read failed[0m
+[1;31mE (295668) BH1750: Read failed[0m
+[1;31mE (300868) BH1750: Read failed[0m
+[1;31mE (306068) BH1750: Read failed[0m
+[1;31mE (311268) BH1750: Read failed[0m
+[1;31mE (316468) BH1750: Read failed[0m
+[1;31mE (321668) BH1750: Read failed[0m
+[1;31mE (326868) BH1750: Read failed[0m
+[1;31mE (332068) BH1750: Read failed[0m
+[1;31mE (337268) BH1750: Read failed[0m
+[1;31mE (342468) BH1750: Read failed[0m
+[1;31mE (347668) BH1750: Read failed[0m
+[1;31mE (352868) BH1750: Read failed[0m
+[1;31mE (358068) BH1750: Read failed[0m
+[1;31mE (363268) BH1750: Read failed[0m
+[1;31mE (368468) BH1750: Read failed[0m
+[1;31mE (373668) BH1750: Read failed[0m
+[1;31mE (378868) BH1750: Read failed[0m
+[1;31mE (384068) BH1750: Read failed[0m
+[1;31mE (389268) BH1750: Read failed[0m
+[0;33mW (392398) MAIN_APP: Giữ 3s để Factory Reset...[0m
+[0;33mW (393498) MAIN_APP: Giữ 3s để Factory Reset...[0m
+[1;31mE (394468) BH1750: Read failed[0m
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Dec 30 2025 18:32:34[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=21c34h (138292) map[0m
+[0;32mI (135) esp_image: segment 1: paddr=00031c5c vaddr=3ffb0000 size=03f4ch ( 16204) load[0m
+[0;32mI (141) esp_image: segment 2: paddr=00035bb0 vaddr=40080000 size=0a468h ( 42088) load[0m
+[0;32mI (158) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=a83dch (689116) map[0m
+[0;32mI (394) esp_image: segment 4: paddr=000e8404 vaddr=4008a468 size=0eff4h ( 61428) load[0m
+[0;32mI (418) esp_image: segment 5: paddr=000f7400 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (430) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (431) boot: Disabling RNG early entropy source...[0m
+[0;32mI (441) cpu_start: Multicore app[0m
+[0;32mI (449) cpu_start: Pro cpu start user code[0m
+[0;32mI (449) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (450) app_init: Application information:[0m
+[0;32mI (450) app_init: Project name:     light_wifi_sensor[0m
+[0;32mI (454) app_init: App version:      1[0m
+[0;32mI (458) app_init: Compile time:     Dec 30 2025 18:32:08[0m
+[0;32mI (463) app_init: ELF file SHA256:  c3ffb0453...[0m
+[0;32mI (467) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (471) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (475) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (479) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (483) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (489) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (494) heap_init: At 3FFB8620 len 000279E0 (158 KiB): DRAM[0m
+[0;32mI (499) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (505) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (510) heap_init: At 4009945C len 00006BA4 (26 KiB): IRAM[0m
+[0;33mW (517) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (528) spi_flash: detected chip: generic[0m
+[0;32mI (532) spi_flash: flash io: dio[0m
+[0;33mW (535) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (547) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (558) main_task: Started on CPU0[0m
+[0;32mI (568) main_task: Calling app_main()[0m
+[0;32mI (598) WIFI_PROV: Tim thay cau hinh WiFi: B13 112. Dang ket noi...[0m
+[0;32mI (618) wifi:wifi driver task: 3ffc1000, prio:23, stack:6656, core=0[0m
+[0;32mI (628) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (638) wifi:wifi certification version: v7.0[0m
+[0;32mI (638) wifi:config NVS flash: enabled[0m
+[0;32mI (638) wifi:config nano formatting: disabled[0m
+[0;32mI (638) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (638) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (648) wifi:Init management short buffer num: 32[0m
+[0;32mI (648) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (658) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (658) wifi:Init static rx buffer num: 10[0m
+[0;32mI (658) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (668) wifi_init: rx ba win: 6[0m
+[0;32mI (668) wifi_init: accept mbox: 6[0m
+[0;32mI (668) wifi_init: tcpip mbox: 32[0m
+[0;32mI (678) wifi_init: udp mbox: 6[0m
+[0;32mI (678) wifi_init: tcp mbox: 6[0m
+[0;32mI (678) wifi_init: tcp tx win: 5760[0m
+[0;32mI (688) wifi_init: tcp rx win: 5760[0m
+[0;32mI (688) wifi_init: tcp mss: 1440[0m
+[0;32mI (688) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (698) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (698) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (708) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (798) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (818) wifi:mode : sta (5c:01:3b:9c:ce:d8)[0m
+[0;32mI (818) wifi:enable tsf[0m
+[0;32mI (828) MAIN_APP: ✅ Đã tải cấu hình WiFi. Đang kết nối...[0m
+[0;32mI (828) MAIN_APP: 🔗 Kết nối tới: mqtt://192.168.1.20:1883[0m
+[1;31mE (838) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[1;31mE (838) transport_base: Failed to open a new connection: 32772[0m
+[1;31mE (838) mqtt_client: Error transport connect[0m
+[1;31mE (848) MQTT: ❌ Lỗi MQTT: 1[0m
+[0;33mW (848) MQTT: ⚠️ Mất kết nối Broker![0m
+[1;31mE (858) BH1750: Power ON failed[0m
+[0;32mI (858) main_task: Returned from app_main()[0m
+[0;32mI (868) wifi:new:<11,2>, old:<1,0>, ap:<255,255>, sta:<11,2>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (868) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (958) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (978) wifi:state: assoc -> run (0x10)[0m
+[1;31mE (1058) BH1750: Read failed[0m
+[0;32mI (1098) wifi:connected with B13 112, aid = 7, channel 11, 40D, bssid = 10:39:4e:e7:86:c8[0m
+[0;32mI (1098) wifi:security: WPA2-PSK, phy: bgn, rssi: -61[0m
+[0;32mI (1098) wifi:pm start, type: 1[0m
+
+[0;32mI (1098) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (1168) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Dec 30 2025 18:32:34[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=21c34h (138292) map[0m
+[0;32mI (135) esp_image: segment 1: paddr=00031c5c vaddr=3ffb0000 size=03f4ch ( 16204) load[0m
+[0;32mI (141) esp_image: segment 2: paddr=00035bb0 vaddr=40080000 size=0a468h ( 42088) load[0m
+[0;32mI (158) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=a83dch (689116) map[0m
+[0;32mI (394) esp_image: segment 4: paddr=000e8404 vaddr=4008a468 size=0eff4h ( 61428) load[0m
+[0;32mI (418) esp_image: segment 5: paddr=000f7400 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (430) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (431) boot: Disabling RNG early entropy source...[0m
+[0;32mI (441) cpu_start: Multicore app[0m
+[0;32mI (449) cpu_start: Pro cpu start user code[0m
+[0;32mI (449) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (450) app_init: Application information:[0m
+[0;32mI (450) app_init: Project name:     light_wifi_sensor[0m
+[0;32mI (454) app_init: App version:      1[0m
+[0;32mI (458) app_init: Compile time:     Dec 30 2025 18:32:08[0m
+[0;32mI (463) app_init: ELF file SHA256:  c3ffb0453...[0m
+[0;32mI (467) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (471) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (475) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (479) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (483) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (489) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (494) heap_init: At 3FFB8620 len 000279E0 (158 KiB): DRAM[0m
+[0;32mI (499) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (505) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (510) heap_init: At 4009945C len 00006BA4 (26 KiB): IRAM[0m
+[0;33mW (517) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (528) spi_flash: detected chip: generic[0m
+[0;32mI (532) spi_flash: flash io: dio[0m
+[0;33mW (535) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (547) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (558) main_task: Started on CPU0[0m
+[0;32mI (568) main_task: Calling app_main()[0m
+[0;32mI (598) WIFI_PROV: Tim thay cau hinh WiFi: B13 112. Dang ket noi...[0m
+[0;32mI (618) wifi:wifi driver task: 3ffc1000, prio:23, stack:6656, core=0[0m
+[0;32mI (628) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (638) wifi:wifi certification version: v7.0[0m
+[0;32mI (638) wifi:config NVS flash: enabled[0m
+[0;32mI (638) wifi:config nano formatting: disabled[0m
+[0;32mI (638) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (638) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (648) wifi:Init management short buffer num: 32[0m
+[0;32mI (648) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (658) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (658) wifi:Init static rx buffer num: 10[0m
+[0;32mI (658) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (668) wifi_init: rx ba win: 6[0m
+[0;32mI (668) wifi_init: accept mbox: 6[0m
+[0;32mI (668) wifi_init: tcpip mbox: 32[0m
+[0;32mI (678) wifi_init: udp mbox: 6[0m
+[0;32mI (678) wifi_init: tcp mbox: 6[0m
+[0;32mI (678) wifi_init: tcp tx win: 5760[0m
+[0;32mI (688) wifi_init: tcp rx win: 5760[0m
+[0;32mI (688) wifi_init: tcp mss: 1440[0m
+[0;32mI (688) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (698) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (698) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (708) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (798) wifi:mode : sta (5c:01:3b:9c:ce:d8)[0m
+[0;32mI (798) wifi:enable tsf[0m
+[0;32mI (798) MAIN_APP: ✅ Đã tải cấu hình WiFi. Đang kết nối...[0m
+[0;32mI (808) MAIN_APP: 🔗 Kết nối tới: mqtt://192.168.1.20:1883[0m
+[1;31mE (808) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[1;31mE (808) transport_base: Failed to open a new connection: 32772[0m
+[1;31mE (818) mqtt_client: Error transport connect[0m
+[1;31mE (818) MQTT: ❌ Lỗi MQTT: 1[0m
+[0;33mW (818) MQTT: ⚠️ Mất kết nối Broker![0m
+[1;31mE (828) BH1750: Power ON failed[0m
+[0;32mI (828) main_task: Returned from app_main()[0m
+[0;32mI (908) wifi:new:<11,2>, old:<1,0>, ap:<255,255>, sta:<11,2>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (908) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (998) wifi:state: auth -> assoc (0x0)[0m
+[1;31mE (1028) BH1750: Read failed[0m
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x3 (DOWNLOAD_BOOT(UART0/UART1/SDIO_REI_REO_V2))
+waiting for download
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Dec 30 2025 18:32:34[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=21c34h (138292) map[0m
+[0;32mI (135) esp_image: segment 1: paddr=00031c5c vaddr=3ffb0000 size=03f4ch ( 16204) load[0m
+[0;32mI (141) esp_image: segment 2: paddr=00035bb0 vaddr=40080000 size=0a468h ( 42088) load[0m
+[0;32mI (158) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=a83dch (689116) map[0m
+[0;32mI (394) esp_image: segment 4: paddr=000e8404 vaddr=4008a468 size=0eff4h ( 61428) load[0m
+[0;32mI (418) esp_image: segment 5: paddr=000f7400 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (430) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (431) boot: Disabling RNG early entropy source...[0m
+[0;32mI (441) cpu_start: Multicore app[0m
+[0;32mI (449) cpu_start: Pro cpu start user code[0m
+[0;32mI (449) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (450) app_init: Application information:[0m
+[0;32mI (450) app_init: Project name:     light_wifi_sensor[0m
+[0;32mI (454) app_init: App version:      1[0m
+[0;32mI (458) app_init: Compile time:     Dec 30 2025 18:32:08[0m
+[0;32mI (463) app_init: ELF file SHA256:  c3ffb0453...[0m
+[0;32mI (467) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (471) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (475) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (479) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (483) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (489) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (494) heap_init: At 3FFB8620 len 000279E0 (158 KiB): DRAM[0m
+[0;32mI (499) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (505) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (510) heap_init: At 4009945C len 00006BA4 (26 KiB): IRAM[0m
+[0;33mW (517) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (528) spi_flash: detected chip: generic[0m
+[0;32mI (532) spi_flash: flash io: dio[0m
+[0;33mW (535) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (547) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (558) main_task: Started on CPU0[0m
+[0;32mI (568) main_task: Calling app_main()[0m
+[0;32mI (598) WIFI_PROV: Tim thay cau hinh WiFi: B13 112. Dang ket noi...[0m
+[0;32mI (618) wifi:wifi driver task: 3ffc1000, prio:23, stack:6656, core=0[0m
+[0;32mI (628) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (638) wifi:wifi certification version: v7.0[0m
+[0;32mI (638) wifi:config NVS flash: enabled[0m
+[0;32mI (638) wifi:config nano formatting: disabled[0m
+[0;32mI (638) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (638) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (648) wifi:Init management short buffer num: 32[0m
+[0;32mI (648) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (658) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (658) wifi:Init static rx buffer num: 10[0m
+[0;32mI (658) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (668) wifi_init: rx ba win: 6[0m
+[0;32mI (668) wifi_init: accept mbox: 6[0m
+[0;32mI (668) wifi_init: tcpip mbox: 32[0m
+[0;32mI (678) wifi_init: udp mbox: 6[0m
+[0;32mI (678) wifi_init: tcp mbox: 6[0m
+[0;32mI (678) wifi_init: tcp tx win: 5760[0m
+[0;32mI (688) wifi_init: tcp rx win: 5760[0m
+[0;32mI (688) wifi_init: tcp mss: 1440[0m
+[0;32mI (688) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (698) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (698) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (708) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (798) wifi:mode : sta (5c:01:3b:9c:ce:d8)[0m
+[0;32mI (798) wifi:enable tsf[0m
+[0;32mI (798) MAIN_APP: ✅ Đã tải cấu hình WiFi. Đang kết nối...[0m
+[0;32mI (808) MAIN_APP: 🔗 Kết nối tới: mqtt://192.168.1.20:1883[0m
+[1;31mE (808) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[1;31mE (818) transport_base: Failed to open a new connection: 32772[0m
+[1;31mE (818) mqtt_client: Error transport connect[0m
+[1;31mE (818) MQTT: ❌ Lỗi MQTT: 1[0m
+[0;33mW (828) MQTT: ⚠️ Mất kết nối Broker![0m
+[1;31mE (828) BH1750: Power ON failed[0m
+[0;32mI (828) main_task: Returned from app_main()[0m
+[0;32mI (868) wifi:new:<11,2>, old:<1,0>, ap:<255,255>, sta:<11,2>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (878) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (978) wifi:state: auth -> assoc (0x0)[0m
+[1;31mE (1028) BH1750: Read failed[0m
+[0;32mI (1078) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (1218) wifi:connected with B13 112, aid = 7, channel 11, 40D, bssid = 10:39:4e:e7:86:c8[0m
+[0;32mI (1218) wifi:security: WPA2-PSK, phy: bgn, rssi: -60[0m
+[0;32mI (1228) wifi:pm start, type: 1[0m
+
+[0;32mI (1228) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (1478) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Dec 30 2025 18:32:34[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=21c34h (138292) map[0m
+[0;32mI (135) esp_image: segment 1: paddr=00031c5c vaddr=3ffb0000 size=03f4ch ( 16204) load[0m
+[0;32mI (141) esp_image: segment 2: paddr=00035bb0 vaddr=40080000 size=0a468h ( 42088) load[0m
+[0;32mI (158) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=a83dch (689116) map[0m
+[0;32mI (394) esp_image: segment 4: paddr=000e8404 vaddr=4008a468 size=0eff4h ( 61428) load[0m
+[0;32mI (418) esp_image: segment 5: paddr=000f7400 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (430) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (431) boot: Disabling RNG early entropy source...[0m
+[0;32mI (441) cpu_start: Multicore app[0m
+[0;32mI (449) cpu_start: Pro cpu start user code[0m
+[0;32mI (449) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (450) app_init: Application information:[0m
+[0;32mI (450) app_init: Project name:     light_wifi_sensor[0m
+[0;32mI (454) app_init: App version:      1[0m
+[0;32mI (458) app_init: Compile time:     Dec 30 2025 18:32:08[0m
+[0;32mI (463) app_init: ELF file SHA256:  c3ffb0453...[0m
+[0;32mI (467) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (471) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (475) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (479) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (483) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (489) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (494) heap_init: At 3FFB8620 len 000279E0 (158 KiB): DRAM[0m
+[0;32mI (499) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (505) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (510) heap_init: At 4009945C len 00006BA4 (26 KiB): IRAM[0m
+[0;33mW (517) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (528) spi_flash: detected chip: generic[0m
+[0;32mI (532) spi_flash: flash io: dio[0m
+[0;33mW (535) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (547) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (558) main_task: Started on CPU0[0m
+[0;32mI (568) main_task: Calling app_main()[0m
+[0;32mI (598) WIFI_PROV: Tim thay cau hinh WiFi: B13 112. Dang ket noi...[0m
+[0;32mI (618) wifi:wifi driver task: 3ffc1000, prio:23, stack:6656, core=0[0m
+[0;32mI (628) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (638) wifi:wifi certification version: v7.0[0m
+[0;32mI (638) wifi:config NVS flash: enabled[0m
+[0;32mI (638) wifi:config nano formatting: disabled[0m
+[0;32mI (638) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (638) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (648) wifi:Init management short buffer num: 32[0m
+[0;32mI (648) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (658) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (658) wifi:Init static rx buffer num: 10[0m
+[0;32mI (658) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (668) wifi_init: rx ba win: 6[0m
+[0;32mI (668) wifi_init: accept mbox: 6[0m
+[0;32mI (668) wifi_init: tcpip mbox: 32[0m
+[0;32mI (678) wifi_init: udp mbox: 6[0m
+[0;32mI (678) wifi_init: tcp mbox: 6[0m
+[0;32mI (678) wifi_init: tcp tx win: 5760[0m
+[0;32mI (688) wifi_init: tcp rx win: 5760[0m
+[0;32mI (688) wifi_init: tcp mss: 1440[0m
+[0;32mI (688) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (698) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (698) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (708) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (798) wifi:mode : sta (5c:01:3b:9c:ce:d8)[0m
+[0;32mI (798) wifi:enable tsf[0m
+[0;32mI (798) MAIN_APP: ✅ Đã tải cấu hình WiFi. Đang kết nối...[0m
+[0;32mI (808) MAIN_APP: 🔗 Kết nối tới: mqtt://192.168.1.20:1883[0m
+[1;31mE (808) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[1;31mE (808) transport_base: Failed to open a new connection: 32772[0m
+[1;31mE (818) mqtt_client: Error transport connect[0m
+[1;31mE (818) MQTT: ❌ Lỗi MQTT: 1[0m
+[0;33mW (818) MQTT: ⚠️ Mất kết nối Broker![0m
+[1;31mE (828) BH1750: Power ON failed[0m
+[0;32mI (828) main_task: Returned from app_main()[0m
+[0;32mI (848) wifi:new:<11,2>, old:<1,0>, ap:<255,255>, sta:<11,2>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (848) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (928) wifi:state: auth -> assoc (0x0)[0m
+[1;31mE (1028) BH1750: Read failed[0m
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x3 (DOWNLOAD_BOOT(UART0/UART1/SDIO_REI_REO_V2))
+waiting for download
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Dec 30 2025 18:32:34[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=21c34h (138292) map[0m
+[0;32mI (135) esp_image: segment 1: paddr=00031c5c vaddr=3ffb0000 size=03f4ch ( 16204) load[0m
+[0;32mI (141) esp_image: segment 2: paddr=00035bb0 vaddr=40080000 size=0a468h ( 42088) load[0m
+[0;32mI (158) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=a83dch (689116) map[0m
+[0;32mI (394) esp_image: segment 4: paddr=000e8404 vaddr=4008a468 size=0eff4h ( 61428) load[0m
+[0;32mI (418) esp_image: segment 5: paddr=000f7400 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (430) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (431) boot: Disabling RNG early entropy source...[0m
+[0;32mI (441) cpu_start: Multicore app[0m
+[0;32mI (449) cpu_start: Pro cpu start user code[0m
+[0;32mI (449) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (450) app_init: Application information:[0m
+[0;32mI (450) app_init: Project name:     light_wifi_sensor[0m
+[0;32mI (454) app_init: App version:      1[0m
+[0;32mI (458) app_init: Compile time:     Dec 30 2025 18:32:08[0m
+[0;32mI (463) app_init: ELF file SHA256:  c3ffb0453...[0m
+[0;32mI (467) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (471) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (475) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (479) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (483) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (489) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (494) heap_init: At 3FFB8620 len 000279E0 (158 KiB): DRAM[0m
+[0;32mI (499) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (505) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (510) heap_init: At 4009945C len 00006BA4 (26 KiB): IRAM[0m
+[0;33mW (517) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig[0m
+[0;32mI (528) spi_flash: detected chip: generic[0m
+[0;32mI (532) spi_flash: flash io: dio[0m
+[0;33mW (535) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (547) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (558) main_task: Started on CPU0[0m
+[0;32mI (568) main_task: Calling app_main()[0m
+[0;32mI (598) WIFI_PROV: Tim thay cau hinh WiFi: B13 112. Dang ket noi...[0m
+[0;32mI (618) wifi:wifi driver task: 3ffc1000, prio:23, stack:6656, core=0[0m
+[0;32mI (628) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (638) wifi:wifi certification version: v7.0[0m
+[0;32mI (638) wifi:config NVS flash: enabled[0m
+[0;32mI (638) wifi:config nano formatting: disabled[0m
+[0;32mI (638) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (638) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (648) wifi:Init management short buffer num: 32[0m
+[0;32mI (648) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (658) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (658) wifi:Init static rx buffer num: 10[0m
+[0;32mI (658) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (668) wifi_init: rx ba win: 6[0m
+[0;32mI (668) wifi_init: accept mbox: 6[0m
+[0;32mI (668) wifi_init: tcpip mbox: 32[0m
+[0;32mI (678) wifi_init: udp mbox: 6[0m
+[0;32mI (678) wifi_init: tcp mbox: 6[0m
+[0;32mI (678) wifi_init: tcp tx win: 5760[0m
+[0;32mI (688) wifi_init: tcp rx win: 5760[0m
+[0;32mI (688) wifi_init: tcp mss: 1440[0m
+[0;32mI (688) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (698) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (698) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (708) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (798) wifi:mode : sta (5c:01:3b:9c:ce:d8)[0m
+[0;32mI (798) wifi:enable tsf[0m
+[0;32mI (798) MAIN_APP: ✅ Đã tải cấu hình WiFi. Đang kết nối...[0m
+[0;32mI (808) MAIN_APP: 🔗 Kết nối tới: mqtt://192.168.1.20:1883[0m
+[1;31mE (808) esp-tls: [sock=54] connect() error: Host is unreachable[0m
+[1;31mE (808) transport_base: Failed to open a new connection: 32772[0m
+[1;31mE (818) mqtt_client: Error transport connect[0m
+[1;31mE (818) MQTT: ❌ Lỗi MQTT: 1[0m
+[0;33mW (818) MQTT: ⚠️ Mất kết nối Broker![0m
+[1;31mE (828) BH1750: Power ON failed[0m
+[0;32mI (828) main_task: Returned from app_main()[0m
+[0;32mI (888) wifi:new:<11,2>, old:<1,0>, ap:<255,255>, sta:<11,2>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (888) wifi:state: init -> auth (0xb0)[0m
+[1;31mE (1028) BH1750: Read failed[0m
+[0;32mI (1028) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (2038) wifi:state: assoc -> init (0x400)[0m
+[0;32mI (2048) wifi:new:<11,0>, old:<11,2>, ap:<255,255>, sta:<11,2>, prof:1, snd_ch_cfg:0x0[0m
+[0;33mW (2048) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (4458) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;32mI (4478) wifi:new:<11,2>, old:<11,0>, ap:<255,255>, sta:<11,2>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (4478) wifi:state: init -> auth (0xb0)[0m
+[0;32mI (4518) wifi:state: auth -> assoc (0x0)[0m
+[0;32mI (4598) wifi:state: assoc -> run (0x10)[0m
+[0;32mI (4728) wifi:connected with B13 112, aid = 7, channel 11, 40D, bssid = 10:39:4e:e7:86:c8[0m
+[0;32mI (4728) wifi:security: WPA2-PSK, phy: bgn, rssi: -68[0m
+[0;32mI (4728) wifi:pm start, type: 1[0m
+
+[0;32mI (4728) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us[0m
+[0;32mI (4778) wifi:AP's beacon interval = 102400 us, DTIM period = 1[0m
+[0;32mI (6048) esp_netif_handlers: sta ip: 192.168.1.29, mask: 255.255.255.0, gw: 192.168.1.1[0m
+[0;32mI (6048) WIFI_PROV: >>> DA CO INTERNET! IP: 192.168.1.29[0m
+[1;31mE (6228) BH1750: Read failed[0m
+[0;32mI (11238) wifi:<ba-add>idx:0 (ifx:0, 10:39:4e:e7:86:c8), tid:0, ssn:4, winSize:64[0m
+[0;32mI (11278) MQTT: ✅ KẾT NỐI BROKER THÀNH CÔNG![0m
+[1;31mE (11428) BH1750: Read failed[0m
+[1;31mE (16628) BH1750: Read failed[0m
+[1;31mE (21828) BH1750: Read failed[0m
+[1;31mE (27028) BH1750: Read failed[0m
+[1;31mE (32228) BH1750: Read failed[0m
+[1;31mE (37428) BH1750: Read failed[0m
+[1;31mE (42628) BH1750: Read failed[0m
+[1;31mE (47828) BH1750: Read failed[0m
+[1;31mE (53028) BH1750: Read failed[0m
+[1;31mE (58228) BH1750: Read failed[0m
+[1;31mE (63428) BH1750: Read failed[0m
+[1;31mE (68628) BH1750: Read failed[0m
+[1;31mE (73828) BH1750: Read failed[0m
+[1;31mE (79028) BH1750: Read failed[0m
+[1;31mE (84228) BH1750: Read failed[0m
+[1;31mE (89428) BH1750: Read failed[0m
+[1;31mE (94628) BH1750: Read failed[0m

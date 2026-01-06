@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hệ Thống Giám Sát IoT</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f4f7f6; padding: 20px; }
+        .container { max-width: 1000px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #333; margin-bottom: 20px; }
+
+        /* Style cho phần điều khiển CSV */
+        .control-panel { background: #e8f4ff; padding: 15px; border-radius: 8px; margin-bottom: 20px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; border: 1px solid #b6d4fe; }
+        .control-panel label { font-weight: bold; color: #004085; }
+        input[type="date"] { padding: 8px; border: 1px solid #ccc; border-radius: 4px; }
+        .btn-export { background: #28a745; color: white; border: none; padding: 10px 20px; cursor: pointer; border-radius: 4px; font-weight: bold; transition: 0.3s;}
+        .btn-export:hover { background: #218838; }
+
+        /* Style cho Biểu đồ */
+        .chart-container { position: relative; height: 350px; width: 100%; margin-bottom: 30px; }
+
+        /* Style cho Bảng */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #007bff; color: white; position: sticky; top: 0; z-index: 10;}
+        tr:nth-child(even) { background-color: #f8f9fa; }
+        tr:hover { background-color: #e9ecef; }
+        
+        /* Hiệu ứng nháy vàng khi có dòng mới */
+        @keyframes highlight {
+            0% { background-color: #ffeb3b; } /* Màu vàng */
+            100% { background-color: transparent; }
+        }
+        .new-row { animation: highlight 3s ease-out; }
+
+        /* Loading Indicator */
+        .loading-trigger {
+            text-align: center; padding: 20px; color: #666; font-style: italic;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+        }
+        .spinner {
+            width: 20px; height: 20px; border: 3px solid #ccc; border-top: 3px solid #007bff;
+            border-radius: 50%; animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .end-message { text-align: center; padding: 20px; color: #28a745; font-weight: bold; display: none; }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>💡 Dashboard Giám Sát Ánh Sáng</h1>
+
+    <div class="control-panel">
+        <label>📅 Xuất báo cáo:</label>
+        <input type="date" id="startDate">
+        <span>đến</span>
+        <input type="date" id="endDate">
+        <button class="btn-export" onclick="downloadCSV()">⬇️ Tải xuống CSV</button>
+    </div>
+
+    <div class="chart-container">
+        <canvas id="luxChart"></canvas>
+    </div>
+
+    <hr>
+
+    <h3>📜 Nhật ký chi tiết (Tự động cập nhật)</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Device ID</th>
+                <th>Cường độ (Lux)</th>
+                <th>Thời gian</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            </tbody>
+    </table>
+
+    <div id="loadingIndicator" class="loading-trigger">
+        <div class="spinner"></div> Đang tải thêm dữ liệu cũ...
+    </div>
+    <div id="endMessage" class="end-message">✅ Đã hiển thị hết dữ liệu!</div>
+</div>
+
+<script>
+    // --- PHẦN 1: CẤU HÌNH BIỂU ĐỒ ---
+    let myChart = null;
+    function initChart() {
+        const ctx = document.getElementById('luxChart').getContext('2d');
+        myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [],
+                datasets: [{
+                    label: 'Độ sáng (Lux)',
+                    data: [],
+                    borderColor: '#FF9800',
+                    backgroundColor: 'rgba(255, 152, 0, 0.2)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4,
+                    pointRadius: 3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                animation: false,
+                scales: { y: { beginAtZero: true } },
+                interaction: { mode: 'index', intersect: false }
+            }
+        });
+    }
+
+    // --- PHẦN 2: CÁC BIẾN & HÀM HỖ TRỢ ---
+    let currentPage = 1;
+    const limit = 20; 
+    let isLoading = false;
+    let isFull = false;
+
+    // Hàm tạo HTML cho 1 dòng bảng
+    function createRowHTML(item, isNew = false) {
+        const rowClass = isNew ? 'new-row' : '';
+        // Format ngày giờ VN
+        const timeString = new Date(item.timestamp).toLocaleString('vi-VN');
+        return `<tr class="${rowClass}">
+            <td>${item.id}</td>
+            <td>${item.device_id}</td>
+            <td style="color:#d35400; font-weight:bold;">${item.lux.toFixed(2)}</td>
+            <td>${timeString}</td>
+        </tr>`;
+    }
+
+    // --- PHẦN 3: LAZY LOADING (Dữ liệu cũ) ---
+    async function loadMoreData() {
+        if (isLoading || isFull) return;
+        isLoading = true;
+
+        try {
+            const res = await fetch(`/api/readings?page=${currentPage}&limit=${limit}`);
+            const result = await res.json();
+
+            if (result.data.length === 0) {
+                isFull = true;
+                finishLoading();
+                return;
+            }
+
+            const tbody = document.getElementById('tableBody');
+            result.data.forEach(item => {
+                // Chèn vào cuối bảng
+                tbody.insertAdjacentHTML('beforeend', createRowHTML(item));
+            });
+
+            currentPage++; 
+
+            if (result.data.length < limit) {
+                isFull = true;
+                finishLoading();
+            }
+
+        } catch (err) { console.error("Lỗi lazy load:", err); } 
+        finally { isLoading = false; }
+    }
+
+    function finishLoading() {
+        document.getElementById('loadingIndicator').style.display = 'none';
+        document.getElementById('endMessage').style.display = 'block';
+    }
+
+    // --- PHẦN 4: REALTIME UPDATE (Dữ liệu mới) ---
+    async function updateRealtime() {
+        try {
+            // API trả về danh sách [Cũ -> Mới] (do code python reverse)
+            const response = await fetch('/api/readings/recent?limit=20');
+            const data = await response.json();
+            
+            if (data.length === 0) return;
+
+            // 1. Cập nhật Biểu đồ
+            myChart.data.labels = data.map(item => new Date(item.timestamp).toLocaleTimeString());
+            myChart.data.datasets[0].data = data.map(item => item.lux);
+            myChart.update();
+
+            // 2. Cập nhật Bảng (Thông minh hơn)
+            const tbody = document.getElementById('tableBody');
+            const firstRow = tbody.querySelector('tr');
+            
+            let currentTopID = 0;
+            if (firstRow) {
+                // Lấy ID của dòng trên cùng hiện tại
+                currentTopID = parseInt(firstRow.cells[0].innerText);
+            }
+
+            // Lặp qua mảng data (từ Cũ -> Mới)
+            // Chỉ lấy những phần tử có ID lớn hơn ID hiện tại
+            data.forEach(item => {
+                if (item.id > currentTopID) {
+                    console.log("⚡ New data:", item.id);
+                    // Chèn vào đầu bảng (afterbegin)
+                    // Vì data chạy từ Cũ -> Mới, nên ta chèn lần lượt lên đầu
+                    // Kỹ thuật này sẽ khiến dòng Mới nhất nằm trên cùng
+                    // Ví dụ: Bảng đang có 100. Data mới là 101, 102.
+                    // Loop 101: Chèn lên đầu -> 101, 100
+                    // Loop 102: Chèn lên đầu -> 102, 101, 100 => ĐÚNG!
+                    tbody.insertAdjacentHTML('afterbegin', createRowHTML(item, true));
+                    
+                    // Update lại currentTopID để vòng lặp tiếp theo so sánh đúng
+                    currentTopID = item.id;
+                }
+            });
+
+        } catch (err) { console.error("Lỗi realtime:", err); }
+    }
+
+    // --- PHẦN 5: OBSERVER ---
+    const observer = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+            loadMoreData();
+        }
+    }, { threshold: 0.5 });
+
+    observer.observe(document.getElementById('loadingIndicator'));
+
+    // --- PHẦN 6: CSV ---
+    function downloadCSV() {
+        const start = document.getElementById('startDate').value;
+        const end = document.getElementById('endDate').value;
+        if (!start || !end) {
+            alert("Vui lòng chọn ngày bắt đầu và kết thúc!");
+            return;
+        }
+        window.location.href = `/api/export-csv?start=${start}&end=${end}`;
+    }
+
+    // --- KHỞI CHẠY ---
+    initChart();
+    
+    // Logic khởi động: Load data cũ trước để lấp đầy bảng, sau đó mới bật realtime
+    loadMoreData().then(() => {
+        // Sau khi load xong trang 1 thì mới bắt đầu interval cập nhật
+        updateRealtime(); 
+        setInterval(updateRealtime, 2000); // 2 giây cập nhật 1 lần cho mượt
+    });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+Command: C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe c:\Espressif\frameworks\esp-idf-v5.5.1\v5.5.1\esp-idf\tools/idf_monitor.py -p COM5 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\DELL\MQTT_Project_light_sensor\firmware\build\light_wifi_sensor.elf C:\Users\DELL\MQTT_Project_light_sensor\firmware\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'c:\Espressif\frameworks\esp-idf-v5.5.1\v5.5.1\esp-idf\tools\idf.py' '-pCOM5'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5.1 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Dec 30 2025 18:32:34[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (31) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (41) boot.esp32: SPI Flash Size : 2MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (58) boot:  0 nvs              WiFi data        01 02 00009000 00006000[0m
+[0;32mI (64) boot:  1 phy_init         RF data          01 01 0000f000 00001000[0m
+[0;32mI (71) boot:  2 factory          factory app      00 00 00010000 00100000[0m
+[0;32mI (77) boot: End of partition table[0m
+[0;32mI (81) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=21c34h (138292) map[0m
+[0;32mI (135) esp_image: segment 1: paddr=00031c5c vaddr=3ffb0000 size=03f4ch ( 16204) load[0m
+[0;32mI (141) esp_image: segment 2: paddr=00035bb0 vaddr=40080000 size=0a468h ( 42088) load[0m
+[0;32mI (158) esp_image: segment 3: paddr=00040020 vaddr=400d0020 size=a83dch (689116) map[0m
+[0;32mI (394) esp_image: segment 4: paddr=000e8404 vaddr=4008a468 size=0eff4h ( 61428) load[0m
+[0;32mI (418) esp_image: segment 5: paddr=000f7400 vaddr=50000000 size=00020h (    32) load[0m
+[0;32mI (430) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (431) boot: Disabling RNG early entropy source...[0m
+[0;32mI (441) cpu_start: Multicore app[0m
+[0;32mI (449) cpu_start: Pro cpu start user code[0m
+[0;32mI (449) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (450) app_init: Application information:[0m
+[0;32mI (450) app_init: Project name:     light_wifi_sensor[0m
+[0;32mI (454) app_init: App version:      1[0m
+[0;32mI (458) app_init: Compile time:     Dec 30 2025 18:32:08[0m
+[0;32mI (463) app_init: ELF file SHA256:  c3ffb0453...[0m
+[0;32mI (467) app_init: ESP-IDF:          v5.5.1[0m
+[0;32mI (471) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (475) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (479) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (483) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (489) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (494) heap_init: At 3FFB8620 len 000279E0 (158 KiB): DRAM[0m
+[0;32mI (499) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (505) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (510) heap_init: At 4009945C len 00006BA4 (26 KiB): IRAM[0m
+[0;32mI (517) spi_flash: detected chip: generic[0m
+[0;32mI (519) spi_flash: flash io: dio[0m
+[0;33mW (522) spi_flash: Detected size(4096k) larger than the size in the binary image header(2048k). Using the size in the binary image header.[0m
+[0;33mW (534) i2c: This driver is an old driver, please migrate your application code to adapt `driver/i2c_master.h`[0m
+[0;32mI (545) main_task: Started on CPU0[0m
+[0;32mI (555) main_task: Calling app_main()[0m
+[0;32mI (595) WIFI_PROV: Tim thay cau hinh WiFi: AC. Dang ket noi...[0m
+[0;32mI (605) wifi:wifi driver task: 3ffc0ef4, prio:23, stack:6656, core=0[0m
+[0;32mI (615) wifi:wifi firmware version: 14da9b7[0m
+[0;32mI (615) wifi:wifi certification version: v7.0[0m
+[0;32mI (615) wifi:config NVS flash: enabled[0m
+[0;32mI (615) wifi:config nano formatting: disabled[0m
+[0;32mI (625) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (625) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (635) wifi:Init management short buffer num: 32[0m
+[0;32mI (635) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (645) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (645) wifi:Init static rx buffer num: 10[0m
+[0;32mI (645) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (655) wifi_init: rx ba win: 6[0m
+[0;32mI (655) wifi_init: accept mbox: 6[0m
+[0;32mI (655) wifi_init: tcpip mbox: 32[0m
+[0;32mI (665) wifi_init: udp mbox: 6[0m
+[0;32mI (665) wifi_init: tcp mbox: 6[0m
+[0;32mI (665) wifi_init: tcp tx win: 5760[0m
+[0;32mI (675) wifi_init: tcp rx win: 5760[0m
+[0;32mI (675) wifi_init: tcp mss: 1440[0m
+[0;32mI (675) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (685) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;33mW (685) wifi:Password length matches WPA2 standards, authmode threshold changes from OPEN to WPA2[0m
+[0;32mI (695) phy_init: phy_version 4861,b71b5ad,Aug  5 2025,11:16:06[0m
+[0;32mI (775) wifi:mode : sta (80:f3:da:50:bb:5c)[0m
+[0;32mI (775) wifi:enable tsf[0m
+[0;32mI (775) MAIN_APP: ✅ Đã tải cấu hình WiFi. Đang kết nối...[0m
+[0;32mI (785) MAIN_APP: 🔗 Kết nối tới: mqtt://http://10.57.85.114:8000/api/sensor:1883[0m
+[1;31mE (785) mqtt_client: Error parse uri = mqtt://http://10.57.85.114:8000/api/sensor:1883[0m
+[1;31mE (795) mqtt_client: Client was not initialized[0m
+[0;32mI (795) main_task: Returned from app_main()[0m
+[0;32mI (795) BH1750: BH1750 initialized[0m
+[0;32mI (805) MAIN_APP: Lux: 0.00[0m
+[0;33mW (3195) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (5605) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;32mI (5805) MAIN_APP: Lux: 11.67[0m
+[0;33mW (8025) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (10435) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;32mI (10805) MAIN_APP: Lux: 11.67[0m
+[0;33mW (12855) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (15265) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;32mI (15805) MAIN_APP: Lux: 10.83[0m
+[0;33mW (17685) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (20095) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;32mI (20805) MAIN_APP: Lux: 13.33[0m
+[0;33mW (22515) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (24925) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;32mI (25805) MAIN_APP: Lux: 31.67[0m
+[0;33mW (27345) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (29755) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;32mI (30805) MAIN_APP: Lux: 4.17[0m
+[0;33mW (32175) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (34585) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;32mI (35805) MAIN_APP: Lux: 25.83[0m
+[0;33mW (37005) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (39415) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;32mI (40805) MAIN_APP: Lux: 145.00[0m
+[0;33mW (41835) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (44245) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;32mI (45805) MAIN_APP: Lux: 10.83[0m
+[0;33mW (46665) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (49075) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (51005) BH1750: Read failed[0m
+[0;33mW (51495) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (53905) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (56205) BH1750: Read failed[0m
+[0;33mW (56325) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (58735) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (61155) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (61405) BH1750: Read failed[0m
+[0;33mW (63565) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (65985) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (66605) BH1750: Read failed[0m
+[0;33mW (68395) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (70815) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (71805) BH1750: Read failed[0m
+[0;33mW (73225) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (75645) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (77005) BH1750: Read failed[0m
+[0;33mW (78055) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (80475) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (82205) BH1750: Read failed[0m
+[0;33mW (82885) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (85305) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (87405) BH1750: Read failed[0m
+[0;33mW (87715) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (90135) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (92545) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (92605) BH1750: Read failed[0m
+[0;33mW (94965) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (97375) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (97805) BH1750: Read failed[0m
+[0;33mW (99795) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (102205) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (103005) BH1750: Read failed[0m
+[0;33mW (104625) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (107035) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (108205) BH1750: Read failed[0m
+[0;33mW (109455) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (111865) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (113405) BH1750: Read failed[0m
+[0;33mW (114285) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (116695) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (118605) BH1750: Read failed[0m
+[0;33mW (119115) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (121525) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (123805) BH1750: Read failed[0m
+[0;33mW (123945) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (126355) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (128775) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (129005) BH1750: Read failed[0m
+[0;33mW (131185) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (133605) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (134205) BH1750: Read failed[0m
+[0;33mW (136015) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[0;33mW (138435) WIFI_PROV: Mat ket noi WiFi, dang thu lai...[0m
+[1;31mE (139405) BH1750: Read failed[0m

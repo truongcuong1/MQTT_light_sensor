@@ -1,0 +1,2 @@
+source C:/Users/DELL/MQTT_Project_light_sensor/firmware/build/bootloader/gdbinit/symbols
+source C:/Users/DELL/MQTT_Project_light_sensor/firmware/build/bootloader/gdbinit/connect
